@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usage Tracking - Electricity Billing</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="bi bi-lightning-charge me-2"></i>Electricity Billing</a>
+        <div class="navbar-nav">
+            <a class="nav-link" href="index.html"><i class="bi bi-house-door"></i> Home</a>
+            <a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            <a class="nav-link" href="login.html"><i class="bi bi-box-arrow-in-right"></i> Login</a>
+        </div>
+    </div>
+</nav>
+<div class="container mt-5">
+    <h2 class="text-center"><i class="bi bi-graph-up"></i> Usage Tracking</h2>
+    <p class="text-center">Monitor your electricity consumption in real-time. MSEB's smart meters provide accurate data to help you save energy.</p>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="bi bi-bar-chart"></i> Monthly Usage Chart</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="usageChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="bi bi-lightbulb"></i> Usage Tips</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle text-success"></i> Aim for under 300 kWh/month for average households.</li>
+                        <li><i class="bi bi-check-circle text-success"></i> Check peaks during evenings.</li>
+                        <li><i class="bi bi-check-circle text-success"></i> Use appliances efficiently.</li>
+                    </ul>
+                    <p><small>Data updates every hour via MSEB API.</small></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mt-5">
+        <h4><i class="bi bi-info-circle"></i> How It Works</h4>
+        <p>MSEB uses IoT-enabled meters to track usage. Data is sent securely to our system, allowing real-time alerts for high consumption.</p>
+        <div class="row">
+            <div class="col-md-4 text-center">
+                <i class="bi bi-speedometer2 icon-large"></i>
+                <h6>Real-Time Data</h6>
+                <p>Updates every 15 minutes.</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <i class="bi bi-bell icon-large"></i>
+                <h6>Alerts</h6>
+                <p>Get notified on anomalies.</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <i class="bi bi-shield-check icon-large"></i>
+                <h6>Secure</h6>
+                <p>Encrypted data transmission.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2023 Electricity Billing System. Powered by MSEB. <a href="https://mseb.mahadiscom.in" target="_blank"><i class="bi bi-info-circle"></i> Learn More</a></p>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+<script>
+    // Sample chart data (replace with real API data)
+    const ctx = document.getElementById('usageChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'kWh Used',
+                data: [250, 300, 280, 320, 290, 310],
+                borderColor: 'rgba(0, 123, 255, 1)',
+                backgroundColor: 'rgba(0, 123, 255, 0.2)',
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>
+</body>
+</html>
